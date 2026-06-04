@@ -1,0 +1,45 @@
+<h2>设计方案确认：搜索引擎逆向沙盒 (RTK)</h2>
+<p class="subtitle">采用同步模式 A + jieba 分词 B</p>
+
+<div class="mockup">
+  <div class="mockup-header">最终系统组件分布</div>
+  <div class="mockup-body">
+    <table style="width:100%; border-collapse: collapse;">
+      <tr>
+        <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">模块</th>
+        <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">技术栈/核心逻辑</th>
+      </tr>
+      <tr>
+        <td style="padding:8px;">数据库</td>
+        <td style="padding:8px;">PostgreSQL (pg_trgm, tsvector, setweight)</td>
+      </tr>
+      <tr>
+        <td style="padding:8px;">分词引擎</td>
+        <td style="padding:8px;">jieba (用于 SimHash 和数据清洗)</td>
+      </tr>
+      <tr>
+        <td style="padding:8px;">爬虫/反作弊</td>
+        <td style="padding:8px;">httpx + SimHash (64-bit) + 关键词频率分析</td>
+      </tr>
+      <tr>
+        <td style="padding:8px;">API 框架</td>
+        <td style="padding:8px;">FastAPI (暴露权重调节参数)</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <h3>确认设计细节</h3>
+  <p class="subtitle">如果以下内容符合你的预期，我们将开始编写设计文档并进入实现阶段</p>
+  <ul>
+    <li>✅ <strong>同步抓取：</strong> 提交 Sitemap 后，接口会阻塞直至抓取和分析完成（或超时）。</li>
+    <li>✅ <strong>SimHash 查重：</strong> 距离 ≤ 3 时判定为洗稿，记录 <code>spam_penalty</code>。</li>
+    <li>✅ <strong>权重注入：</strong> SQL 中 Title (A: 1.0), H1 (B: 0.4), Content (C: 0.2) 默认注入，API 参数实时调节。</li>
+    <li>✅ <strong>PageRank 模拟：</strong> 允许手动或通过链接表触发更新 <code>pagerank_score</code>。</li>
+  </ul>
+</div>
+
+<div class="placeholder" style="text-align:center; padding: 20px;">
+  <p>一切就绪？我们将进入规格说明书编写阶段。</p>
+</div>

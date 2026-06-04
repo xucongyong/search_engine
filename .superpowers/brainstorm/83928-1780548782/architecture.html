@@ -1,0 +1,59 @@
+<h2>搜索引擎沙盒系统架构</h2>
+<p class="subtitle">展示系统的核心组件及其交互流程</p>
+
+<div class="mockup">
+  <div class="mockup-header">架构概览</div>
+  <div class="mockup-body">
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+      <div class="card" style="width: 200px;">
+        <div class="card-body">
+          <h4>Sitemap Ingester</h4>
+          <p>入口：接收 sitemap.xml，解析 URL</p>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center;">➔</div>
+      <div class="card" style="width: 200px;">
+        <div class="card-body">
+          <h4>Crawler & Cleaning</h4>
+          <p>抓取内容，SimHash 查重，关键词密度检测</p>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center;">➔</div>
+      <div class="card" style="width: 200px;">
+        <div class="card-body">
+          <h4>PostgreSQL</h4>
+          <p>存储 Pages, Links, PR 分数, Search Vector</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 30px; text-align: center;">
+      <div class="card" style="display: inline-block; width: 300px;">
+        <div class="card-body">
+          <h4>Search Engine API</h4>
+          <p>接收 query 和权重复写，执行 ts_rank_cd 排序</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>数据流方案选择</h3>
+  <p class="subtitle">我们需要决定如何处理抓取和分析任务</p>
+  <div class="options">
+    <div class="option" data-choice="sync" onclick="toggleSelect(this)">
+      <div class="letter">A</div>
+      <div class="content">
+        <h3>同步处理 (Synchronous)</h3>
+        <p>提交 Sitemap 后，API 等待所有网页抓取和分析完成后才返回。适合小规模（<10个URL）实验，逻辑简单，反馈即时。</p>
+      </div>
+    </div>
+    <div class="option" data-choice="async" onclick="toggleSelect(this)">
+      <div class="letter">B</div>
+      <div class="content">
+        <h3>异步处理 (Asynchronous)</h3>
+        <p>提交后立即返回 "Accepted"，后台任务慢慢抓取。适合模拟真实搜索引擎行为，能处理大量 URL，但需要任务队列逻辑。</p>
+      </div>
+    </div>
+  </div>
+</div>

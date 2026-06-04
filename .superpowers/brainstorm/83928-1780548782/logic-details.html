@@ -1,0 +1,46 @@
+<h2>数据库与核心逻辑细化</h2>
+<p class="subtitle">针对同步模式 (方案 A) 的具体设计点</p>
+
+<div class="mockup">
+  <div class="mockup-header">反作弊 (SimHash) 判定逻辑</div>
+  <div class="mockup-body">
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>SimHash 流程</h4>
+        <ul>
+          <li>1. 文本分词 (jieba 或简单空格分词)</li>
+          <li>2. 加权并合并 64 位指纹</li>
+          <li>3. 计算海明距离</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>惩罚策略</h4>
+        <ul>
+          <li>距离 ≤ 3: 赋予极高 <code>spam_penalty</code></li>
+          <li>拒收: 标记 <code>is_indexed = False</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>关于分词库的偏好</h3>
+  <p class="subtitle">SimHash 和 PostgreSQL 全文检索需要分词</p>
+  <div class="options">
+    <div class="option" data-choice="simple" onclick="toggleSelect(this)">
+      <div class="letter">A</div>
+      <div class="content">
+        <h3>纯 Python 简单实现</h3>
+        <p>基于正则表达式或空格分词，不依赖第三方大型库。兼容性最强，适合逆向算法推演。</p>
+      </div>
+    </div>
+    <div class="option" data-choice="jieba" onclick="toggleSelect(this)">
+      <div class="letter">B</div>
+      <div class="content">
+        <h3>jieba (中文分词)</h3>
+        <p>如果你的实验数据包含中文，jieba 是标准选择。需要额外安装包，但效果更好。</p>
+      </div>
+    </div>
+  </div>
+</div>
